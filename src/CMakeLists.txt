@@ -77,7 +77,8 @@ lab_program(task_delay      task_delay.c      LIBS ${FREERTOS_LIBS})
 lab_program(task_delay_busy task_delay.c BUSY LIBS ${FREERTOS_LIBS})
 
 # Activity 2: interrupt latency.
-lab_program(irq gpio_interrupt.c)
+lab_program(irq      gpio_interrupt.c)
+lab_program(irq_busy gpio_interrupt.c BUSY)
 
 # RTC alarm example (not part of a measured activity).
 lab_program(rtc rtc.c LIBS hardware_rtc pico_cyw43_arch_none)
