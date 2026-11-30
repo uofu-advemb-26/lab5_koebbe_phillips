@@ -1,10 +1,1 @@
-# Renode setup
-The Raspberry Pico needs configuration files for Renode to work properly.
-
-* On MacOS, the installation location is `/Applications/Renode.app/Contents/MacOs`
-* On Linux, the location for Debian, Fedora, and Arch is `/opt/renode`
-* On Windows, the location is `C://Program Files/Renode`
-
-To add the Pico configuration files:
-1. Copy `rp2040_spinlock.py` and `rp2040_divider.py` to the `scripts/pydev` directory of your Renode installation.
-1. Copy `rpi_pico_rp2040_w.repl` to the `platforms/cpus` directory.
+This is our repo for lab 5. It has the programs from the 05.realtime lab files and each one toggles GP7 so we can measure jitter, drift and latency on the oscilloscope. sleep, timer and task\_delay each have a \_busy version that adds a busy wait loop after the toggle, and irq copies the signal generator input on GP6 to GP7 to measure interrupt latency.

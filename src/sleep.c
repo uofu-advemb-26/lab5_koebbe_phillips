@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <pico/stdlib.h>
+#include "busy_wait.h"
 
 int main(void)
 {
@@ -12,6 +13,7 @@ int main(void)
     while (true) {
         toggle = !toggle;
         gpio_put(OUT_PIN, toggle);
+        lab_busy_wait(); // no-op unless built as sleep_busy
         sleep_ms(DELAY_MS);
     }
 }

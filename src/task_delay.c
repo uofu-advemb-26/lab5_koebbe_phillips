@@ -2,6 +2,7 @@
 #include <pico/stdlib.h>
 #include <FreeRTOS.h>
 #include <task.h>
+#include "busy_wait.h"
 
 void main_task(__unused void *params)
 {
@@ -9,6 +10,7 @@ void main_task(__unused void *params)
     while (1) {
         toggle = !toggle;
         gpio_put(OUT_PIN, toggle);
+        lab_busy_wait(); // no-op unless built as task_delay_busy
         vTaskDelay(pdMS_TO_TICKS(DELAY_MS));
     }
 }

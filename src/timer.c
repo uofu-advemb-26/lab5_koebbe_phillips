@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <pico/stdlib.h>
 #include <pico/sync.h>
+#include "busy_wait.h"
 
 int toggle = 1;
 bool timer_callback(__unused struct repeating_timer *t)
 {
     toggle = !toggle;
     gpio_put(OUT_PIN, toggle);
+    lab_busy_wait(); // no-op unless built as timer_busy
     return true;
 }
 
