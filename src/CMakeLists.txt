@@ -17,19 +17,22 @@ add_compile_definitions(
 
 find_program(OPENOCD openocd)
 
-# lab_program(<name> <source> [BUSY] [LIBS <libraries>...])
+# lab_program(<name> <source> [BUSY] [LIBS <libraries>...] [DEFS <defines>...])
 #
 # Builds <name>.elf/.uf2 from <source> and adds two ways to load it:
 #   flash_<name>    over USB with picotool
 #   openocd_<name>  through a debug probe (only if openocd is installed)
 # BUSY compiles in the busy-wait loop from include/busy_wait.h.
 function(lab_program name source)
-    cmake_parse_arguments(ARG "BUSY" "" "LIBS" ${ARGN})
+    cmake_parse_arguments(ARG "BUSY" "" "LIBS;DEFS" ${ARGN})
 
     add_executable(${name} ${source})
     target_link_libraries(${name} PRIVATE pico_stdlib ${ARG_LIBS})
     if(ARG_BUSY)
         target_compile_definitions(${name} PRIVATE BUSY_LOOPS=${BUSY_LOOPS})
+    endif()
+    if(ARG_DEFS)
+        target_compile_definitions(${name} PRIVATE ${ARG_DEFS})
     endif()
 
     if(LAB_STDIO_USB)
@@ -79,6 +82,12 @@ lab_program(task_delay_busy task_delay.c BUSY LIBS ${FREERTOS_LIBS})
 # Activity 2: interrupt latency.
 lab_program(irq      gpio_interrupt.c)
 lab_program(irq_busy gpio_interrupt.c BUSY)
+
+# Activity 3: RTOS scheduler with a 1 tick delay. 1tick has no extra threads
+# to compare against, 2threads adds one spin thread and 3threads adds two.
+lab_program(task_delay_1tick    task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1)
+lab_program(task_delay_2threads task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1 SPIN_THREADS=1)
+lab_program(task_delay_3threads task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1 SPIN_THREADS=2)
 
 # RTC alarm example (not part of a measured activity).
 lab_program(rtc rtc.c LIBS hardware_rtc pico_cyw43_arch_none)
