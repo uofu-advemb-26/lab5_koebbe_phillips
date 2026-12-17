@@ -1,0 +1,20 @@
+#!/bin/sh
+
+if [ -n "${PICO_GDB:-}" ]; then
+    exec "$PICO_GDB" "$@"
+fi
+
+for debugger in arm-none-eabi-gdb gdb-multiarch; do
+    if command -v "$debugger" >/dev/null 2>&1; then
+        exec "$debugger" "$@"
+    fi
+done
+
+for debugger in "${XDG_DATA_HOME:-$HOME/.local/share}"/stm32cube/bundles/gnu-gdb-for-stm32/*/bin/arm-none-eabi-gdb; do
+    if [ -x "$debugger" ]; then
+        exec "$debugger" "$@"
+    fi
+done
+
+printf '%s\n' 'Set PICO_GDB or install arm-none-eabi-gdb or gdb-multiarch.' >&2
+exit 127

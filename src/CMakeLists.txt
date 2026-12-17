@@ -88,6 +88,3 @@ lab_program(irq_busy gpio_interrupt.c BUSY)
 lab_program(task_delay_1tick    task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1)
 lab_program(task_delay_2threads task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1 SPIN_THREADS=1)
 lab_program(task_delay_3threads task_delay.c LIBS ${FREERTOS_LIBS} DEFS DELAY_TICKS=1 SPIN_THREADS=2)
-
-# RTC alarm example (not part of a measured activity).
-lab_program(rtc rtc.c LIBS hardware_rtc pico_cyw43_arch_none)

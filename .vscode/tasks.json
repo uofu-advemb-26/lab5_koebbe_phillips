@@ -1,0 +1,21 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Pico UART (115200)",
+            "type": "process",
+            "command": "minicom",
+            "args": ["-b", "115200", "-o", "-D", "${input:serialPort}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated" }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "serialPort",
+            "type": "promptString",
+            "description": "Pico debug probe UART device",
+            "default": "/dev/ttyACM0"
+        }
+    ]
+}

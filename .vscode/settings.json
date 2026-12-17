@@ -1,0 +1,4 @@
+{
+    "robotcode.disableExtension": true,
+    "cmake.buildBeforeRun": true
+}
