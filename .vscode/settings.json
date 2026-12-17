@@ -1,4 +1,5 @@
 {
     "robotcode.disableExtension": true,
-    "cmake.buildBeforeRun": true
+    "cmake.buildBeforeRun": true,
+    "cmake.sourceDirectory": "${workspaceFolder}"
 }
