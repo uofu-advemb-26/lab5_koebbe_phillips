@@ -54,7 +54,17 @@ include(${PICO_SDK_PATH}/pico_sdk_init.cmake)
 include(${FREERTOS_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
 # This sets up the unity library. They don't provide a library export, so it's defined locally.
-include(unity.cmake)
+# The lib/unity submodule is listed in .gitmodules but was never added to the repo,
+# so only build the tests when Unity is actually present (e.g. UNITY_PATH in CI).
+get_filename_component(UNITY_ABS_PATH ${UNITY_PATH} ABSOLUTE BASE_DIR ${CMAKE_CURRENT_LIST_DIR})
+if(EXISTS ${UNITY_ABS_PATH}/src/unity.c)
+    set(UNITY_PATH ${UNITY_ABS_PATH})
+    include(unity.cmake)
+    set(LAB_HAVE_UNITY ON)
+else()
+    message(WARNING "Unity not found at ${UNITY_ABS_PATH}; skipping test/. Set UNITY_PATH to build the tests.")
+    set(LAB_HAVE_UNITY OFF)
+endif()
 
 # This defines your project name, you can name it anything you want.
 project(myproject C CXX ASM)
@@ -76,4 +86,6 @@ add_subdirectory(src)
 
 # The test configuration is inside the test directory.
 include(CTest)
-add_subdirectory(test)
+if(LAB_HAVE_UNITY)
+    add_subdirectory(test)
+endif()

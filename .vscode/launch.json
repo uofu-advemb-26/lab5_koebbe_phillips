@@ -1,0 +1,216 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Pico Debug: sleep",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:sleepElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: sleep_busy",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:sleep_busyElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: timer",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:timerElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: timer_busy",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:timer_busyElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: task_delay",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:task_delayElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: task_delay_busy",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:task_delay_busyElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: irq",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:irqElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: irq_busy",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:irq_busyElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: task_delay_1tick",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:task_delay_1tickElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: task_delay_2threads",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:task_delay_2threadsElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Pico Debug: task_delay_3threads",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:task_delay_3threadsElf}",
+            "gdbPath": "${workspaceFolder}/scripts/pico-gdb",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "sleepElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "sleep" }
+        },
+        {
+            "id": "sleep_busyElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "sleep_busy" }
+        },
+        {
+            "id": "timerElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "timer" }
+        },
+        {
+            "id": "timer_busyElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "timer_busy" }
+        },
+        {
+            "id": "task_delayElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "task_delay" }
+        },
+        {
+            "id": "task_delay_busyElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "task_delay_busy" }
+        },
+        {
+            "id": "irqElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "irq" }
+        },
+        {
+            "id": "irq_busyElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "irq_busy" }
+        },
+        {
+            "id": "task_delay_1tickElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "task_delay_1tick" }
+        },
+        {
+            "id": "task_delay_2threadsElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "task_delay_2threads" }
+        },
+        {
+            "id": "task_delay_3threadsElf",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": { "targetName": "task_delay_3threads" }
+        }
+    ]
+}

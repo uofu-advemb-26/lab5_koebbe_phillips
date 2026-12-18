@@ -1,8 +1,10 @@
 Testing
 build
 log
+CMakeUserPresets.json
 
 *.log.*
 *-asciinema
 *.pid
 *-profile
+*:Zone.Identifier
